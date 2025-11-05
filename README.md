@@ -3,6 +3,29 @@
 Application **C++ native ultra-légère** pour la gestion en lot de cartes SIM Simbase.
 Compatible **macOS** et **Windows**.
 
+---
+
+## ⚡ Démarrage ultra-rapide (3 commandes)
+
+### Sur Mac
+```bash
+git clone https://github.com/dev-digitaldream/simbase_activator.git
+cd simbase_activator
+./build.sh && ./build/simbase_activator
+```
+
+### Sur Windows
+```cmd
+git clone https://github.com/dev-digitaldream/simbase_activator.git
+cd simbase_activator
+build.bat
+.\build\Release\simbase_activator.exe
+```
+
+**📚 Guide complet** : Voir [INSTALLATION.md](INSTALLATION.md) pour les instructions détaillées
+
+---
+
 ## ✨ Avantages de l'app C++ native
 
 - ✅ **Ultra-léger** : ~500 KB - 2 MB (vs ~10 MB Tauri, 100+ MB Electron)
@@ -101,21 +124,58 @@ cmake --build . --config Release
 .\build\Release\simbase_activator.exe
 ```
 
-## 📦 Création d'un package distributable
+## 📦 Créer une App Standalone (Distribuer à d'autres)
 
-### macOS (.app bundle)
+### Méthode Simple : Script Automatique
+
+#### macOS/Linux
 ```bash
-# Après le build
-cd build
-cmake --install . --prefix ./install
-# L'application sera dans ./install/bin/
+# Crée automatiquement l'app standalone
+./create-standalone.sh
+
+# Vous aurez le choix entre :
+# 1. Exécutable simple (~1-2 MB)
+# 2. App Bundle macOS (.app)
+# 3. Image disque macOS (.dmg)
 ```
 
-### Windows (.exe standalone)
+#### Windows
 ```cmd
-REM L'exécutable est déjà standalone dans build\Release\
-REM Vous pouvez le distribuer directement
+REM Crée une application portable
+create-portable-windows.bat
+
+REM Résultat : Dossier "SimbaseActivator-Portable"
+REM Contient l'exe + README + exemple CSV
 ```
+
+### Méthode Manuelle : Copier l'exécutable
+
+#### macOS
+```bash
+# Copier sur le Bureau
+cp build/simbase_activator ~/Desktop/SimbaseActivator
+chmod +x ~/Desktop/SimbaseActivator
+
+# Pour distribuer : créer un ZIP
+zip SimbaseActivator.zip ~/Desktop/SimbaseActivator
+```
+
+#### Windows
+```cmd
+REM Copier sur le Bureau
+copy build\Release\simbase_activator.exe %USERPROFILE%\Desktop\SimbaseActivator.exe
+
+REM Pour distribuer : Clic-droit > Envoyer vers > Dossier compressé
+```
+
+### 💡 L'exécutable est 100% standalone
+- ✅ **Aucune installation** nécessaire
+- ✅ **Aucune DLL** externe requise
+- ✅ **Taille** : ~1-2 MB
+- ✅ **Distribution** : Simple fichier ZIP
+- ✅ **Utilisation** : Double-clic et c'est parti !
+
+**📚 Guide détaillé** : Voir [INSTALLATION.md](INSTALLATION.md) pour plus d'options (DMG, MSI, etc.)
 
 ## 📂 Structure du projet
 
