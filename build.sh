@@ -1,48 +1,63 @@
 #!/bin/bash
 
-echo "🏗️  Build Simbase Activator"
-echo "=========================="
-echo ""
+# Script de build pour macOS/Linux
 
-# Vérifier que npm est installé
-if ! command -v npm &> /dev/null; then
-    echo "❌ npm n'est pas installé"
+echo "🚀 Simbase Activator - Build Script"
+echo "===================================="
+
+# Vérifier les dépendances
+echo "📦 Vérification des dépendances..."
+
+# Vérifier CMake
+if ! command -v cmake &> /dev/null; then
+    echo "❌ CMake n'est pas installé. Installez-le avec: brew install cmake"
     exit 1
 fi
 
-# Installer les dépendances si nécessaire
-if [ ! -d "node_modules" ]; then
-    echo "📦 Installation des dépendances..."
-    npm install
+# Vérifier FLTK
+if ! pkg-config --exists fltk 2>/dev/null; then
+    echo "⚠️  FLTK n'est pas installé. Installation..."
+    if [[ "$OSTYPE" == "darwin"* ]]; then
+        brew install fltk
+    elif [[ "$OSTYPE" == "linux-gnu"* ]]; then
+        sudo apt-get install libfltk1.3-dev
+    fi
 fi
 
-# Générer les icônes si nécessaire
-if [ ! -f "src-tauri/icons/icon.png" ]; then
-    echo "⚠️  Icônes manquantes - utilisation des icônes par défaut"
-    echo "   Pour personnaliser, placez vos icônes dans src-tauri/icons/"
+# Vérifier libcurl
+if ! pkg-config --exists libcurl 2>/dev/null; then
+    echo "⚠️  libcurl n'est pas installé. Installation..."
+    if [[ "$OSTYPE" == "darwin"* ]]; then
+        brew install curl
+    elif [[ "$OSTYPE" == "linux-gnu"* ]]; then
+        sudo apt-get install libcurl4-openssl-dev
+    fi
 fi
 
-# Build
-echo ""
-echo "🚀 Compilation de l'application..."
+echo "✅ Dépendances vérifiées"
 
-# Détecter la plateforme
-if [[ "$OSTYPE" == "darwin"* ]]; then
-    echo "📱 Build pour macOS..."
-    npm run build
+# Créer le dossier build
+echo "📁 Création du dossier build..."
+mkdir -p build
+cd build
+
+# Configurer avec CMake
+echo "⚙️  Configuration CMake..."
+cmake .. -DCMAKE_BUILD_TYPE=Release
+
+# Compiler
+echo "🔨 Compilation..."
+cmake --build . --config Release
+
+# Vérifier le succès
+if [ $? -eq 0 ]; then
     echo ""
-    echo "✅ Build terminé !"
-    echo "📂 Résultat : src-tauri/target/release/bundle/"
-elif [[ "$OSTYPE" == "msys" ]] || [[ "$OSTYPE" == "win32" ]]; then
-    echo "🪟 Build pour Windows..."
-    npm run build
+    echo "✅ Build réussi!"
+    echo "📍 Exécutable: ./build/simbase_activator"
     echo ""
-    echo "✅ Build terminé !"
-    echo "📂 Résultat : src-tauri/target/release/bundle/"
+    echo "Pour lancer l'application:"
+    echo "  ./build/simbase_activator"
 else
-    echo "❓ Plateforme non reconnue, tentative de build..."
-    npm run build
+    echo "❌ Erreur de compilation"
+    exit 1
 fi
-
-echo ""
-echo "🎉 Application prête à distribuer !"
